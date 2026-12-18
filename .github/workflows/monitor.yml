@@ -2,14 +2,14 @@ name: Global Fog Monitor
 
 on:
   schedule:
-    - cron: '0 * * * *'   # Runs automatically every hour
-  workflow_dispatch:      # Lets you run it manually to test
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
 
 jobs:
   check-fog:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install requests
+      - name: Install dependencies
         run: pip install requests
 
       - name: Run fog checker
